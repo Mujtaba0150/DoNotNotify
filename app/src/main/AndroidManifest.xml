@@ -71,6 +71,16 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+        <!-- Open to any app so automation apps can send to it; does nothing until the user
+             allows external automation in Settings. -->
+        <receiver
+            android:name=".RuleAutomationReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.donotnotify.donotnotify.action.ENABLE_RULES" />
+                <action android:name="com.donotnotify.donotnotify.action.DISABLE_RULES" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

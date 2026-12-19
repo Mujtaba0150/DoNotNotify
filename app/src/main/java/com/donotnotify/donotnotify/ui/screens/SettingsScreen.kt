@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
@@ -44,6 +45,7 @@ import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -68,6 +70,7 @@ import com.donotnotify.donotnotify.ExternalLinks
 import com.donotnotify.donotnotify.ImportError
 import com.donotnotify.donotnotify.ImportResult
 import com.donotnotify.donotnotify.R
+import com.donotnotify.donotnotify.RuleAutomation
 import com.donotnotify.donotnotify.RuleExport
 import com.donotnotify.donotnotify.RuleExportSerializer
 import com.donotnotify.donotnotify.RuleImport
@@ -86,6 +89,7 @@ fun SettingsScreen(
     var historyDays by remember {
         mutableStateOf(sharedPreferences.getInt("historyDays", 5).toString())
     }
+    var automationAllowed by remember { mutableStateOf(RuleAutomation.isAllowed(context)) }
     var showAboutDialog by remember { mutableStateOf(false) }
 
     val ruleStorage = remember { RuleStorage(context) }
@@ -314,6 +318,21 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.reset_hit_counters_desc),
                     onClick = { showResetHitsDialog = true },
                     trailing = { NavChevron() }
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Bolt,
+                    title = stringResource(R.string.external_automation),
+                    subtitle = stringResource(R.string.external_automation_desc),
+                    trailing = {
+                        Switch(
+                            checked = automationAllowed,
+                            onCheckedChange = {
+                                RuleAutomation.setAllowed(context, it)
+                                automationAllowed = it
+                            }
+                        )
+                    }
                 )
             }
 

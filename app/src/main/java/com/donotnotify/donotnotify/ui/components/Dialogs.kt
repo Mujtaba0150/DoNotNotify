@@ -37,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -50,6 +51,7 @@ import com.donotnotify.donotnotify.AdvancedRuleConfig
 import com.donotnotify.donotnotify.BlockerRule
 import com.donotnotify.donotnotify.MatchType
 import com.donotnotify.donotnotify.R
+import com.donotnotify.donotnotify.RuleAutomation
 import com.donotnotify.donotnotify.RuleType
 import com.donotnotify.donotnotify.StackChannels
 import com.donotnotify.donotnotify.isAllApps
@@ -117,6 +119,7 @@ private fun RuleDialog(
     var showAdvancedDialog by remember { mutableStateOf(false) }
     var showDeleteConfirmationDialog by remember { mutableStateOf(false) } // State for delete confirmation
     val scrollState = rememberScrollState()
+    val context = LocalContext.current
 
     val appLabel = initialRule.appLabel()
     val suggestedName = remember(titleFilter, textFilter, appLabel) {
@@ -138,6 +141,7 @@ private fun RuleDialog(
             soundChannelId = if (ruleType == RuleType.STACK &&
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             ) StackChannels.channelIdFor(initialRule) else null,
+            automationRuleId = initialRule.id.takeIf { RuleAutomation.isAllowed(context) },
             onDismiss = { showAdvancedDialog = false },
             onSave = { config, enabled, name ->
                 advancedConfig = config

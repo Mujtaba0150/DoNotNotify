@@ -335,4 +335,7 @@
     <string name="rule_name_use_suggestion">Use “%1$s”</string>
     <string name="rule_sound_vibration">Sound and vibration</string>
     <string name="rule_sound_vibration_desc">Configure in system settings</string>
+    <string name="external_automation">External automation</string>
+    <string name="external_automation_desc">Let other apps, such as Tasker, turn your rules on and off</string>
+    <string name="copy_rule_id">Copy rule ID</string>
 </resources>

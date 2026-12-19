@@ -14,6 +14,7 @@ An Android app that filters and blocks unwanted notifications using customizable
 - **Auto-Install Rules** - Automatically adds relevant prebuilt rules when you install supported apps
 - **Notification History** - View all received notifications with configurable retention
 - **Blocked History** - Track which notifications were blocked and by which rules
+- **Automation** - Let apps such as Tasker, MacroDroid or Automate turn rules on and off
 - **Import/Export** - Backup and restore your rules as JSON files
 - **Fully Offline** - No network permissions, no data collection
 

@@ -239,6 +239,8 @@ fun RuleWizardScreen(
             suggestedName = suggestedStackRuleName(effectiveAppName, titleFilter, textFilter),
             // The rule's channel is created when the rule is saved, so there is nothing to link to yet.
             soundChannelId = null,
+            // Likewise the rule has no lasting id until it is saved.
+            automationRuleId = null,
             onDismiss = { showAdvancedDialog = false },
             onSave = { config, enabled, name ->
                 advancedConfig = config

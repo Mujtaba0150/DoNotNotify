@@ -188,13 +188,17 @@ class MainActivity : ComponentActivity() {
                     if (intent?.action == NotificationBlockerService.ACTION_HISTORY_UPDATED) {
                         pastNotifications = notificationHistoryStorage.getHistory()
                         blockedNotifications = blockedNotificationHistoryStorage.getHistory()
+                    } else if (intent?.action == RuleAutomation.ACTION_RULES_UPDATED) {
+                        rules = ruleStorage.getRules()
                     }
                 }
             }
             ContextCompat.registerReceiver(
                 context,
                 historyUpdateReceiver,
-                IntentFilter(NotificationBlockerService.ACTION_HISTORY_UPDATED),
+                IntentFilter(NotificationBlockerService.ACTION_HISTORY_UPDATED).apply {
+                    addAction(RuleAutomation.ACTION_RULES_UPDATED)
+                },
                 ContextCompat.RECEIVER_EXPORTED
             )
             onDispose {

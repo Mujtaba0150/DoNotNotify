@@ -1,7 +1,12 @@
 package com.donotnotify.donotnotify.ui.components
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.provider.Settings
+import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -30,6 +35,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Button
@@ -92,6 +98,8 @@ fun AdvancedRuleConfigDialog(
     suggestedName: String,
     /** Non-null (a channel id) shows the "Sound & vibration" deep-link for that channel. */
     soundChannelId: String?,
+    /** Non-null shows the "Copy rule ID" row, for use in automation apps. */
+    automationRuleId: String?,
     onDismiss: () -> Unit,
     onSave: (AdvancedRuleConfig, Boolean, String) -> Unit
 ) {
@@ -182,6 +190,11 @@ fun AdvancedRuleConfigDialog(
                             suggestedName = suggestedName,
                             soundChannelId = soundChannelId
                         )
+                    }
+
+                    if (automationRuleId != null) {
+                        SectionHeader(stringResource(R.string.external_automation))
+                        CardGroup(1) { CopyRuleIdRow(automationRuleId) }
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -425,6 +438,27 @@ private fun ThrottleDurationEditor(seconds: Int, onSecondsChange: (Int) -> Unit)
             }
         }
     }
+}
+
+/** Shows the id that automation apps use to refer to the rule, and copies it when tapped. */
+@Composable
+private fun CopyRuleIdRow(ruleId: String) {
+    val context = LocalContext.current
+    OptionRow(
+        icon = Icons.Filled.ContentCopy,
+        title = stringResource(R.string.copy_rule_id),
+        description = ruleId,
+        iconColors = MaterialTheme.colorScheme.secondaryContainer to
+            MaterialTheme.colorScheme.onSecondaryContainer,
+        modifier = Modifier.clickable {
+            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            clipboard.setPrimaryClip(ClipData.newPlainText("DoNotNotify rule ID", ruleId))
+            // Android 13+ shows its own clipboard confirmation overlay.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                Toast.makeText(context, R.string.toast_copied_to_clipboard, Toast.LENGTH_SHORT).show()
+            }
+        }
+    )
 }
 
 @Composable
